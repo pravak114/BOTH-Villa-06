@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#162e25">
+<title>Villa 06 · Barefoot on the Hills · V2</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9.4 9.4 0 0 1 10 3a9.2 9.2 0 1 0 11 11Z"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3m0 18v-6h6M3 15h6v6"/></symbol>
+<symbol id="map" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM3 10h10m-2-7v7m0 6v5m6-11h4m-5 6h5"/></symbol>
+<symbol id="more" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.4 2.7c-1.2.6-1.4 1.2-1.4 2.3m0 3v.1"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 7v4"/></symbol>
+<symbol id="steps" viewBox="0 0 24 24"><path d="M2 20h5v-5h5v-5h5V5h5M3 4h7l-7 7"/></symbol>
+<symbol id="house" viewBox="0 0 46 46"><path d="M3 24 23 5l20 19M8 22v16h30V22M13 20l10-9 10 9M19 38V24h8v14M3 41h40"/><path d="M13 25v8m20-8v8"/></symbol>
+<symbol id="styleIcon" viewBox="0 0 24 24"><path d="M2 7.5 12 2l10 5.5L12 13zM2 12l10 5.5L22 12M2 16.5 12 22l10-5.5"/></symbol>
+<symbol id="look" viewBox="0 0 24 24"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+<canvas id="view" tabindex="0" aria-label="Interactive 3D villa. Drag to look, use W A S D to move. Press M to open the room plan."></canvas>
+<div class="shade"></div>
+<header>
+ <div class="identity"><div class="brand"><svg><use href="#house"/></svg><div>Villa 06<small>BAREFOOT ON THE HILLS</small></div></div>
+ <button id="stylesButton" aria-label="Interior style" title="Interior style · V" aria-controls="stylesMenu" aria-expanded="false"><svg><use href="#styleIcon"/></svg><span>Kerala</span><svg><use href="#more"/></svg></button></div>
+ <nav id="tabs" class="group" aria-label="Floor"><button data-floor="0" title="Ground floor · 1">GF</button><button data-floor="1" title="Family living and bedrooms · 2">GF-1</button><button data-floor="2" title="Study and home theatre · 3">GF-2</button></nav>
+ <div class="tools"><div id="lighting" class="group"><button id="day" title="Daylight" aria-label="Daylight"><svg><use href="#sun"/></svg><span>Day</span></button><button id="night" title="Night lighting" aria-label="Night lighting"><svg><use href="#moon"/></svg><span>Night</span></button></div>
+ <button class="round" id="helpButton" aria-label="Controls" title="Controls · ?"><svg><use href="#help"/></svg></button>
+ <button class="round" id="full" aria-label="Full screen" title="Full screen · F"><svg><use href="#expand"/></svg></button></div>
+</header>
+<section id="stylesMenu" hidden aria-label="Interior style">
+ <div class="title"><strong>Interior style</strong><button class="round" id="closeStyles" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+ <button class="option" data-theme="0" aria-pressed="true"><span class="sample s0"></span><span class="optText"><strong>Kerala</strong><span>Teak, woven cane, laterite and lime plaster</span></span></button>
+ <button class="option" data-theme="1" aria-pressed="false"><span class="sample s1"></span><span class="optText"><strong>Mediterranean</strong><span>Kota stone, Jaisalmer limestone, Athangudi tiles and aqua limewash</span></span></button>
+ <button class="option" data-theme="2" aria-pressed="false"><span class="sample s2"></span><span class="optText"><strong>Contemporary minimalist</strong><span>Wood-free interiors with pale stone, matte finishes and slim metal details</span></span></button>
+ <button class="option" data-theme="3" aria-pressed="false"><span class="sample s3"></span><span class="optText"><strong>Rustic farmhouse</strong><span>Textured stone, clay, linen and a few timber accents</span></span></button>
+ <footer><kbd>V</kbd> Cycle styles from this viewpoint</footer>
+</section>
+<div id="inspection" aria-live="polite"></div>
+
+<div class="location">
+ <div id="tag">GROUND FLOOR</div>
+ <div id="room" aria-live="polite"></div>
+ <button id="showMap"><svg><use href="#map"/></svg>Rooms &amp; plan<svg><use href="#more"/></svg></button>
+</div>
+<div id="foot">
+ <div id="guide"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span> Move <i></i><svg><use href="#mouse"/></svg> Drag to look</div>
+ <div id="links"></div>
+</div>
+<div id="pad" aria-label="Movement controls">
+ <button data-move="KeyW" aria-label="Move forward"><svg><use href="#arrow"/></svg></button>
+ <button data-move="KeyA" aria-label="Move left"><svg><use href="#arrow"/></svg></button>
+ <button data-move="KeyS" aria-label="Move back"><svg><use href="#arrow"/></svg></button>
+ <button data-move="KeyD" aria-label="Move right"><svg><use href="#arrow"/></svg></button>
+</div>
+<div id="veil"></div>
+<dialog id="explore">
+ <div class="heading"><div><small>VILLA 06</small><h1>Rooms &amp; plan</h1></div><button class="close round" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+ <div id="mapTabs" class="group"><button data-floor="0">GF</button><button data-floor="1">GF-1</button><button data-floor="2">GF-2</button></div>
+ <div class="mapbody">
+   <div class="drawing"><div id="svgwrap"></div><div class="legend"><b></b>You are here <span>·</span> Select a number to visit</div></div>
+   <div id="listing"></div>
+ </div>
+</dialog>
+<dialog id="info">
+ <div class="heading"><div><small>VILLA 06 &nbsp; / &nbsp; KOZHIKODE</small><h1>Walkthrough controls</h1></div><button class="close round" aria-label="Close"><svg><use href="#close"/></svg></button></div>
+ <div class="rows">
+ <p>Walk or sidestep<span>W A S D &nbsp; / &nbsp; on-screen arrows</span></p>
+ <p>Look around<span>Drag &nbsp; / &nbsp; ← → &nbsp; / &nbsp; Q and E</span></p>
+ <p>Step ahead<span>Click or tap the scene</span></p>
+ <p>Zoom<span>Scroll &nbsp; / &nbsp; + and −</span></p>
+ <p>Rooms &amp; plan<span>M</span></p>
+ <p>Switch floors<span>1 &nbsp; 2 &nbsp; 3</span></p>
+ <p>Cycle interior styles<span>V &nbsp; / &nbsp; Style menu at top left</span></p>
+ <p>Day or night<span>N</span></p>
+ <p>Return to the entrance<span>Home</span></p>
+ <p>Full screen<span>F</span></p>
+ </div>
+ <div class="note">Family living sits halfway between GF and the bedroom landing. Use the stair shortcuts or Rooms &amp; plan to change levels. Doors stay open for the walkthrough. In a full bathroom, use the two view buttons to inspect the fixtures.</div>
+ <div class="fine">This model interprets the interior concept and dimensioned plans. Finishes, fixtures, lighting and outdoor spaces are illustrative.</div>
+</dialog>
+<div id="loading"><svg><use href="#house"/></svg><strong>Villa 06</strong><small>PREPARING THE WALKTHROUGH</small><div></div></div>
+<noscript>Enable JavaScript and open index.html in Chrome or Edge.</noscript>
+<script src="plan.js"></script>
+<script src="walk.js"></script>
+<script src="view.js"></script>
+<script src="model.js"></script>
+<script src="tour.js"></script>
+</body>
+</html>
